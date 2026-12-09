@@ -239,6 +239,15 @@ RoundedItem {
                     Component.onCompleted: {
                         automaticLoginSwitch.checked = currentUser.automaticLogin
                     }
+
+                    // The change goes through polkit: follow the real SDDM state
+                    // (e.g. back off when the password dialog is cancelled)
+                    Connections {
+                        target: currentUser
+                        function onAutomaticLoginChanged() {
+                            automaticLoginSwitch.checked = currentUser.automaticLogin
+                        }
+                    }
                 }
             }
 
